@@ -1,0 +1,25 @@
+{
+  "name": "prosper-social",
+  "version": "0.1.0",
+  "description": "Official JavaScript and TypeScript SDK for the Prosper Social API: articles, newsletters, podcasts, subscribers, statistics and signed webhooks.",
+  "license": "MIT",
+  "author": "Prosper Social (https://prosper-social.com)",
+  "homepage": "https://prosper-social.com",
+  "repository": { "type": "git", "url": "git+https://github.com/Prosper-Social/prosper-social-js.git" },
+  "bugs": "https://github.com/Prosper-Social/prosper-social-js/issues",
+  "keywords": ["prosper-social", "newsletter", "podcast", "creator-economy", "subscribers", "webhooks", "sdk", "api-client"],
+  "type": "module",
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/sdk.test.js"
+  },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.9.0" }
+}
